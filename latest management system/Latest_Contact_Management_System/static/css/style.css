@@ -1,0 +1,229 @@
+/* ===========================================
+   GLOBAL BASE STYLE
+=========================================== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #AFEEEE 0%, #E0FFFF 100%); /* Pale turquoise gradient */
+  color: #222;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Container width */
+.container {
+  max-width: 1100px;
+}
+
+/* ===========================================
+   NAVBAR & HEADER
+=========================================== */
+.navbar {
+  background: linear-gradient(90deg, #009999, #008080, #007070);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.navbar-brand {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.navbar a {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.navbar a:hover {
+  transform: scale(1.05);
+  color: #e0ffff !important;
+}
+
+/* ===========================================
+   FOOTER
+=========================================== */
+footer {
+  background: linear-gradient(90deg, #007070, #008080, #009999);
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 40px;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.15);
+}
+
+footer i {
+  margin: 0 6px;
+}
+
+/* ===========================================
+   PROFILE IMAGES & FRAMES
+=========================================== */
+.profile-frame {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #008080; /* Teal border */
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0, 128, 128, 0.2);
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-frame.small {
+  width: 72px;
+  height: 72px;
+  border-width: 2px;
+}
+
+/* ===========================================
+   CARDS (CONTACTS, FORMS, ETC.)
+=========================================== */
+.card {
+  border-radius: 14px;
+  background-color: #f0f0f0; /* Light gray background */
+  border: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Dashboard contact cards */
+.contact-card {
+  padding: 18px;
+  text-align: center;
+}
+
+.contact-card .btn {
+  border-radius: 8px;
+}
+
+/* ===========================================
+   BUTTONS
+=========================================== */
+.btn-primary {
+  background: linear-gradient(90deg, #00b3b3, #009999);
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #00cccc, #009999);
+  box-shadow: 0 0 10px rgba(0, 204, 204, 0.6);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-danger:hover,
+.btn-outline-success:hover {
+  color: #fff !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: #00a0a0;
+}
+
+.btn-outline-success:hover {
+  background-color: #00b894;
+}
+
+.btn-outline-danger:hover {
+  background-color: #e74c3c;
+}
+
+/* ===========================================
+   FORMS
+=========================================== */
+.form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 5px rgba(0, 128, 128, 0.4);
+  border-color: #008080;
+}
+
+/* ===========================================
+   TEXT STYLES & UTILITIES
+=========================================== */
+.text-teal {
+  color: #008080 !important;
+}
+
+.fw-semibold {
+  font-weight: 600;
+}
+
+/* Flash messages */
+.alert {
+  border-radius: 10px;
+}
+
+/* ===========================================
+   LOGIN / REGISTER PAGE
+=========================================== */
+.card-login {
+  max-width: 400px;
+  width: 100%;
+  padding: 2rem;
+  border-radius: 14px;
+  background: #f8f9fa;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-login .btn-primary {
+  width: 100%;
+}
+
+.card-login h4 {
+  color: #008080;
+}
+
+/* ===========================================
+   DASHBOARD LAYOUT
+=========================================== */
+h2.text-teal i {
+  color: #009999;
+}
+
+.text-muted i {
+  color: #999;
+}
+
+/* Contact hover icon effects */
+.contact-card .btn i {
+  transition: transform 0.2s ease;
+}
+
+.contact-card .btn:hover i {
+  transform: scale(1.2);
+}
+
+/* ===========================================
+   RESPONSIVE DESIGN
+=========================================== */
+@media (max-width: 768px) {
+  .contact-card {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .profile-frame {
+    width: 90px;
+    height: 90px;
+  }
+}

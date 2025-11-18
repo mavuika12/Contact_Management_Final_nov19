@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height:70vh;">
+  <div class="card p-4 shadow-lg" style="max-width:400px; width:100%;">
+    <div class="text-center mb-3">
+      <i class="bi bi-box-arrow-in-right display-4 text-teal"></i>
+      <h4 class="fw-bold mt-2">Welcome Back</h4>
+      <p class="text-muted">Log in to manage your contacts</p>
+    </div>
+    <form method="post">
+      <label class="form-label">Email</label>
+      <input class="form-control mb-3" name="email" type="email" required>
+      <label class="form-label">Password</label>
+      <input class="form-control mb-4" name="password" type="password" required>
+      <button class="btn btn-primary w-100"><i class="bi bi-box-arrow-in-right"></i> Login</button>
+    </form>
+    <div class="text-center mt-3">
+      <a href="{{ url_for('register') }}" class="text-decoration-none text-teal fw-semibold">
+        <i class="bi bi-person-plus"></i> Create an account
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

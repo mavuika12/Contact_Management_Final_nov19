@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="text-center mb-4">
+  <h2 class="fw-bold text-teal"><i class="bi bi-people-fill me-2"></i>My Contacts</h2>
+  <a href="{{ url_for('add_contact') }}" class="btn btn-primary mt-2">
+    <i class="bi bi-person-plus"></i> Add New Contact
+  </a>
+</div>
+
+<div class="row g-4">
+  {% if owner_contacts %}
+    {% for c in owner_contacts %}
+    <div class="col-md-4 col-sm-6">
+      <div class="card contact-card h-100">
+        <div class="card-body">
+          <div class="profile-frame mb-3 mx-auto">
+            <img src="{{ url_for('static', filename='uploads/' + (c['photo'] if c['photo'] else 'default_profile.svg')) }}"
+                 alt="{{ c['name'] }}" class="profile-image">
+          </div>
+          <h5 class="fw-bold text-dark mb-1">{{ c['name'] }}</h5>
+          <p class="mb-2"><i class="bi bi-telephone"></i> {{ c['phone'] }}</p>
+
+          <div class="d-flex justify-content-center gap-2 mt-3">
+            <a href="{{ url_for('edit_contact', id=c['id']) }}" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-pencil-square"></i> Edit
+            </a>
+            <form action="{{ url_for('delete_contact', id=c['id']) }}" method="post" style="display:inline;">
+              <button class="btn btn-outline-danger btn-sm" onclick="return confirm('Delete this contact?')">
+                <i class="bi bi-trash"></i> Delete
+              </button>
+            </form>
+            <a href="{{ url_for('share_contact', id=c['id']) }}" class="btn btn-outline-success btn-sm">
+              <i class="bi bi-share"></i> Share
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="text-center text-muted mt-4">
+      <i class="bi bi-person-x display-6 d-block mb-2"></i>
+      <p>No contacts added yet.</p>
+    </div>
+  {% endif %}
+</div>
+
+<hr class="my-5">
+
+<div class="text-center mb-4">
+  <h2 class="fw-bold text-teal"><i class="bi bi-share-fill me-2"></i>Shared With Me</h2>
+</div>
+
+<div class="row g-4">
+  {% if shared %}
+    {% for c in shared %}
+    <div class="col-md-4 col-sm-6">
+      <div class="card contact-card h-100 border-success-subtle">
+        <div class="card-body">
+          <div class="profile-frame mb-3 mx-auto">
+            <img src="{{ url_for('static', filename='uploads/' + (c['photo'] if c['photo'] else 'default_profile.svg')) }}"
+                 alt="{{ c['name'] }}" class="profile-image">
+          </div>
+          <h5 class="fw-bold text-dark mb-1">{{ c['name'] }}</h5>
+          <p class="mb-2"><i class="bi bi-telephone"></i> {{ c['phone'] }}</p>
+          <div class="text-center mt-3">
+            <form action="{{ url_for('import_contact', id=c['id']) }}" method="post">
+              <button class="btn btn-success btn-sm">
+                <i class="bi bi-download"></i> Import
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="text-center text-muted mt-4">
+      <i class="bi bi-inbox display-6 d-block mb-2"></i>
+      <p>No shared contacts.</p>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

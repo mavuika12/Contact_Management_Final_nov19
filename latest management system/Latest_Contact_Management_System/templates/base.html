@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Contact Manager{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    /* Header Gradient */
+    .navbar-custom {
+      background: linear-gradient(90deg, #009999, #008080, #007070);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar-brand i {
+      color: #fff;
+      margin-right: 8px;
+    }
+
+    .navbar a {
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      transform: scale(1.05);
+    }
+
+    /* Footer Gradient */
+    footer {
+      background: linear-gradient(90deg, #007070, #008080, #009999);
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      margin-top: 40px;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* Flash messages */
+    .alert {
+      border-radius: 10px;
+    }
+
+    /* Animate cards */
+    .card {
+      border-radius: 14px;
+      background-color: #f8f9fa;
+      border: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Body gradient background */
+    body {
+      background: linear-gradient(135deg, #AFEEEE 0%, #E0FFFF 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    /* Buttons with glow */
+    .btn-primary {
+      background: linear-gradient(90deg, #00b3b3, #009999);
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #00cccc, #009999);
+      box-shadow: 0 0 10px rgba(0, 204, 204, 0.6);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* Footer icons */
+    footer i {
+      margin: 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{{ url_for('dashboard') }}">
+        <i class="bi bi-journal-bookmark"></i> Contact Manager
+      </a>
+      <div class="d-flex align-items-center">
+        {% if session.email %}
+          <span class="text-white me-3 small"><i class="bi bi-person-circle"></i> {{ session.email }}</span>
+          {% if session.is_admin %}
+            <a class="btn btn-outline-light btn-sm me-2" href="{{ url_for('admin_dashboard') }}">
+              <i class="bi bi-shield-lock"></i> Admin
+            </a>
+          {% endif %}
+          <a class="btn btn-light btn-sm" href="{{ url_for('logout') }}">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </a>
+        {% else %}
+          <a class="btn btn-light btn-sm me-2" href="{{ url_for('login') }}">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </a>
+          <a class="btn btn-outline-light btn-sm" href="{{ url_for('register') }}">
+            <i class="bi bi-person-plus"></i> Register
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="container py-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat,msg in messages %}
+          <div class="alert alert-{{ cat }} alert-dismissible fade show" role="alert">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <small>
+      <i class="bi bi-telephone"></i> Contact Manager — All Rights Reserved © 2025
+    </small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
